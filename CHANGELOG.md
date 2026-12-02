@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+**BACnet lost its brackets. It got over it.**
+
+- Pass manufacturer, model, and firmware directly to Home Assistant's `DeviceInfo` constructor to prevent three deprecation warnings on Core 2026.12 and later.
+- Preserve device identifiers and the fallback name when BACnet device metadata is unavailable.
+
 ## 1.6.5 - 2026-11-05
 
 - Introduce a polished gold Beacon icon matching the Engelsoft integration family.
