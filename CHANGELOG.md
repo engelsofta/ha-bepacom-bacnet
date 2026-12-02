@@ -1,11 +1,15 @@
 # Changelog
 
-## Unreleased
+## 1.6.6 - 2026-12-02
 
 **BACnet lost its brackets. It got over it.**
 
-- Pass manufacturer, model, and firmware directly to Home Assistant's `DeviceInfo` constructor to prevent three deprecation warnings on Core 2026.12 and later.
-- Preserve device identifiers and the fallback name when BACnet device metadata is unavailable.
+### Home Assistant Core 2026.12 compatibility
+
+- Fix three `DeviceInfo` deprecation warnings introduced by the Home Assistant Core 2026.12 update. Beacon now passes the BACnet manufacturer, model, and firmware version directly to `DeviceInfo`.
+- Preserve existing device identifiers and the fallback display name when BACnet device metadata is unavailable.
+
+Restart Home Assistant after updating the integration.
 
 ## 1.6.5 - 2026-11-05
 
