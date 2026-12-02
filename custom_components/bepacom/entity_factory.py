@@ -625,14 +625,14 @@ class BacnetObjectTypeMapper:
         """
         base_name = device.name if device is not None else f"Device {obj.device_id}"
 
-        device_info = DeviceInfo(
-            identifiers={(domain, f"device_{obj.device_id}")},
+        identifiers = {(domain, f"device_{obj.device_id}")}
+        if device is None:
+            return DeviceInfo(identifiers=identifiers, name=base_name)
+
+        return DeviceInfo(
+            identifiers=identifiers,
             name=base_name,
+            manufacturer=device.vendor,
+            model=device.model,
+            sw_version=device.firmware,
         )
-
-        if device is not None:
-            device_info["manufacturer"] = device.vendor
-            device_info["model"] = device.model
-            device_info["sw_version"] = device.firmware
-
-        return device_info
